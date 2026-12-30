@@ -45,7 +45,7 @@ function Shelf({ index, children }: { index: number; children: ReactNode }) {
       aria-label={level.name}
       tabIndex={-1}
     >
-      <div className={styles.bay}>
+      <div className={styles.bay} data-bay>
         {index === 0 ? (
           <div className={styles.name}>
             <h1>Ben Towers</h1>
@@ -208,9 +208,10 @@ export default function Bookshelf() {
       "data-taken": selection?.item === item,
       onClick: (event: MouseEvent<HTMLButtonElement>) => {
         const from = event.currentTarget;
+        const source = from.querySelector<HTMLElement>("[data-sleeve]") ?? from;
         setSelection({
-          item, from,
-          origin: from.getBoundingClientRect(),
+          item, from, source,
+          origin: source.getBoundingClientRect(),
           cloth: getComputedStyle(from).getPropertyValue("--cloth"),
         });
       },

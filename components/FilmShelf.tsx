@@ -28,6 +28,18 @@ export function Cover({ film }: { film: Film }) {
   );
 }
 
+export function TapeSpine({ film }: { film: Film }) {
+  return (
+    <span className={styles.label} aria-hidden="true">
+      <span className={styles.print}><Cover film={film} /></span>
+      <Cover film={film} />
+      <strong>{film.title.split(": ")[0]}</strong>
+      <span>{film.year}</span>
+      <VhsMark />
+    </span>
+  );
+}
+
 export default function FilmShelf({ trigger, latch, onOpen }: {
   trigger: Trigger;
   latch: RefObject<HTMLButtonElement | null>;
@@ -38,11 +50,7 @@ export default function FilmShelf({ trigger, latch, onOpen }: {
       {preview.map((film) => (
         <button key={film.id} className={styles.spine} {...trigger(film)}
           aria-label={film.title + ", " + film.year} title={film.title}>
-          <span className={styles.print} aria-hidden="true"><Cover film={film} /></span>
-          <Cover film={film} />
-          <strong>{film.title.split(": ")[0]}</strong>
-          <span>{film.year}</span>
-          <VhsMark />
+          <TapeSpine film={film} />
         </button>
       ))}
       <button ref={latch} className={styles.key} onClick={onOpen}
@@ -160,7 +168,7 @@ export function VideoStore({ trigger, door, onClose }: {
             {results.map((film) => (
               <button className={styles.slot} key={film.id} {...trigger(film)} title={film.title}
                 aria-label={film.title + ", " + film.year + ", " + film.rating + " out of 5"}>
-                <span className={styles.sleeve}><Cover film={film} /></span>
+                <span className={styles.sleeve} data-sleeve><Cover film={film} /></span>
                 <span className={styles.ticket}>
                   <strong>{film.title}</strong>
                   <span>{film.year} <b>★ {film.rating.toFixed(1)}</b></span>

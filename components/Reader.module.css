@@ -255,9 +255,16 @@
 .keepsake[data-item="degree"] .picture { aspect-ratio: 1.425; max-height: none; }
 .keepsake[data-item="degree"] .caption { display: none; }
 
-.case {
+.reader[data-tape] {
   --width: min(86vw, 52dvh, 34rem);
   --depth: calc(var(--width) * .091);
+  --duration: .94s;
+  --travel: var(--duration) cubic-bezier(.37, 0, .22, 1) both;
+}
+.reader[data-tape="cover"] { --duration: .78s; }
+.reader[data-tape]::backdrop { animation: bookShade var(--duration) both; }
+.reader[data-tape] .stage { animation: none; filter: none; }
+.case {
   --lip: calc(var(--width) * .016);
   width: var(--width);
   color: #fff5dc;
@@ -266,6 +273,39 @@
 .turntable {
   perspective: calc(var(--width) * 7.5);
   aspect-ratio: 1 / 1.46;
+  animation: takeSleeve var(--travel);
+}
+.pivot {
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: tiltSleeve var(--duration) both;
+}
+.reader[data-tape="spine"] .turntable { animation-name: takeTape; }
+.reader[data-tape="spine"] .pivot { animation: turnTape var(--travel); }
+@keyframes takeTape {
+  0% { transform: translate(var(--dx), var(--dy)) scale(var(--ratio)); }
+  21% { transform: translate(var(--dx), var(--dy)) scale(calc(var(--ratio) * 1.09)); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+/* Keep the spine in the shelf plane at pickup, then turn about the case's center. */
+@keyframes turnTape {
+  0%, 21% {
+    transform: translateZ(calc(var(--width) / -2)) rotateY(90deg) translateZ(calc(var(--depth) / 2));
+  }
+  100% { transform: translateZ(0) rotateY(0deg) translateZ(0); }
+}
+@keyframes takeSleeve {
+  0% { transform: translate(var(--dx), var(--dy)) scale(var(--ratio-x), var(--ratio)); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes tiltSleeve {
+  0%, 100% { transform: rotateY(0deg) rotateZ(0deg); }
+  34% { transform: rotateY(16deg) rotateZ(-2deg); }
+}
+.reader[data-tape] .flip { animation: tapeControls var(--duration) both; }
+@keyframes tapeControls {
+  0%, 60% { opacity: 0; visibility: hidden; }
+  100% { opacity: 1; visibility: visible; }
 }
 .shell {
   position: relative;
@@ -276,6 +316,11 @@
 }
 .case[data-back=true] .shell {
   transform: translateZ(calc(var(--depth) / -2)) rotateY(180deg);
+}
+.reader[data-closing=true] .shell { transition-duration: .44s; }
+/* Counter the pivot on the way back: 180° back to 90° spine, without a detour via the front. */
+.reader[data-tape="spine"][data-closing=true] .shell {
+  transition: transform calc(var(--duration) * .79 / 1.18) cubic-bezier(.78, 0, .63, 1);
 }
 .front, .rear, .caseSpine {
   position: absolute;
@@ -317,7 +362,17 @@
   font-size: calc(var(--width) * .045);
   background: linear-gradient(90deg, #080809, #4b4944 13%, #16171b 38%, #26282a 90%, #08080a);
 }
-.caseSpine strong { max-height: 83%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caseSpine > strong { max-height: 83%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader[data-tape="spine"] .caseSpine {
+  display: block;
+  writing-mode: horizontal-tb;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+/* Match the shelf's container units at the enlarged case size. */
+.art { container-type: size; width: var(--bay-width); height: calc(100% / .75); }
+.art > span { width: var(--depth); height: 75%; }
 .insert {
   height: 100%;
   display: flex;
@@ -455,7 +510,7 @@
 }
 @media (max-height: 540px) {
   .reader[open] { padding-top: 6dvh; }
-  .case { --width: min(73vw, 46dvh); }
+  .reader[data-tape] { --width: min(73vw, 46dvh); }
   .spread, .keepsake { max-height: 78dvh; }
   .left, .right { padding: 1.2rem; }
 }

@@ -11,21 +11,22 @@
   flex: 1;
   min-width: 0;
   height: 100%;
+  transition: transform .35s, filter .35s;
+  transform-origin: bottom;
+}
+.label, .key {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.3cqh;
-  padding: 1.3cqh 0;
-  border: solid #101113;
-  border-width: 1cqh 1px;
   border-radius: 5px;
-  background: #172732;
   box-shadow: 1px 0 5px #120a08, inset 0 0 0 1px #ffe4c24d;
-  transition: transform .35s, filter .35s;
-  transform-origin: bottom;
   text-shadow: 0 2px 2px #100604;
 }
-.spine {
+.label {
+  position: relative;
+  height: 100%;
+  color: #f7dfb6;
   isolation: isolate;
   background: linear-gradient(105deg, #48494a, #131415 34%, #070809 90%, #343536);
   border: 1px solid #070708;
@@ -47,7 +48,7 @@
   filter: blur(1.25cqh) brightness(.36) saturate(1.5);
   transform: scale(1.24);
 }
-.spine::after, .sleeve::after {
+.label::after, .sleeve::after {
   position: absolute;
   content: "";
   inset: 0;
@@ -56,13 +57,13 @@
     linear-gradient(90deg, #000c, #fffbdf50 8%, transparent 15% 80%, #fff1 88%, #000a);
   box-shadow: inset 0 1px #fff6, inset 0 -2px #0009;
 }
-.spine::after {
+.label::after {
   inset: 1.45cqh 0;
   background:
     linear-gradient(114deg,#fff1, transparent 18% 68%, #faf7e919 68.5%, transparent 85%),
     linear-gradient(90deg,#000b, #ffffff77 6%, #0002 11%, transparent 22% 78%, #ffffff26 90%, #000c);
 }
-.spine > img {
+.label > img {
   flex: none;
   width: min(92%, 10.8cqh);
   height: auto;
@@ -70,17 +71,17 @@
   object-fit: contain;
   mask-image: linear-gradient(black 92%, transparent);
 }
-.spine strong, .key strong {
+.label strong, .key strong {
   writing-mode: vertical-rl;
   text-wrap: balance;
-  font: 700 min(1.95cqw, 3.8cqh)/1.03 var(--heading);
+  font: 700 min(1.95cqw, 3.8cqh)/1.03 var(--label-font, var(--heading));
   flex: 1;
   min-height: 0;
   max-width: 94%;
   overflow: hidden;
 }
-.spine:nth-child(even) strong { font-family: var(--body); }
-.spine span { font-size: min(1.25cqw, 2.3cqh); letter-spacing: .04em; }
+.spine:nth-child(even) { --label-font: var(--body); }
+.label span { font-size: min(1.25cqw, 2.3cqh); letter-spacing: .04em; }
 .vhs {
   flex: none;
   border: max(1px, .085em) solid currentColor;
@@ -89,9 +90,9 @@
   letter-spacing: -.045em;
   color: #fff9ec;
 }
-.spine .vhs { font-size: min(1.55cqw, 2.6cqh); }
-.spine:is(:hover, :focus-visible) { transform: scale(1.06); filter: brightness(1.3); z-index: 1; }
-.spine[data-taken=true], .slot[data-taken=true] .sleeve { opacity: 0; }
+.label .vhs { font-size: min(1.55cqw, 2.6cqh); }
+.spine[data-taken=false]:is(:hover, :focus-visible) { transform: scale(1.06); filter: brightness(1.3); z-index: 1; }
+.spine[data-taken=true], .slot[data-taken=true] .sleeve { opacity: 0; transition: none; }
 .key {
   height: 94%;
   flex: 1.24;
@@ -110,13 +111,13 @@
 .key:is(:hover, :focus-visible) { transform: scale(.965); filter: brightness(1.4); }
 @container (aspect-ratio < 1.55) {
   .spine:nth-child(n+11) { display: none; }
-  .spine strong { font-size: min(3.5cqw, 3.4cqh); }
-  .spine span, .spine .vhs, .key strong { font-size: min(2.4cqw, 3cqh); }
+  .label strong { font-size: min(3.5cqw, 3.4cqh); }
+  .label span, .label .vhs, .key strong { font-size: min(2.4cqw, 3cqh); }
 }
 @container (aspect-ratio < 1) {
   .spine:nth-child(n+6) { display: none; }
-  .spine strong { font-size: min(5cqw, 3.7cqh); }
-  .spine span, .spine .vhs, .key strong { font-size: min(3.8cqw, 3cqh); }
+  .label strong { font-size: min(5cqw, 3.7cqh); }
+  .label span, .label .vhs, .key strong { font-size: min(3.8cqw, 3cqh); }
   .key i { width: 5cqw; }
 }
 
@@ -322,7 +323,7 @@
     linear-gradient(90deg,#0008, #fff6 1%,#0005 2%, transparent 5% 96%, #0004 99%, #fff5);
 }
 .sleeve img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.slot:is(:hover, :focus-visible) .sleeve { transform: scale(1.055); filter: brightness(1.13); }
+.slot[data-taken=false]:is(:hover, :focus-visible) .sleeve { transform: scale(1.055); filter: brightness(1.13); }
 .ticket {
   position: relative;
   width: 91%;
@@ -349,7 +350,7 @@
   padding: 8%;
   overflow-wrap: anywhere;
 }
-.spine .noArt { height: 21%; font-size: 0; }
+.label .noArt { height: 21%; font-size: 0; }
 .empty, .credits { padding: 1.4rem; text-align: center; }
 .empty button { text-decoration: underline; color: var(--ice); }
 .credits { font-size: .8rem; color: #bcbfd1; }

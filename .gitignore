@@ -20,6 +20,9 @@
 # production
 /build
 
+# Private source material; the site uses the curated data and public assets.
+/inputs/
+
 # misc
 .DS_Store
 *.pem

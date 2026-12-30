@@ -1,0 +1,58 @@
+.frame {
+  --moulding: url("/frame-walnut.webp");
+  --slice: 14%;
+  --rim: 8%;
+  --mat: #e8d9bb;
+  --opening: 12.5%;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(130deg, #fff4db42, #321a060e 68%, #17070220), var(--mat);
+  box-shadow: 0 2px 3px #1c0d0570, 3px 6px 12px #25110352;
+}
+
+.frame[data-frame="degree"] {
+  --moulding: url("/frame-mahogany.webp");
+  --slice: 15% 10%;
+  --rim: 8.2% 5.8%;
+  --mat: #132523;
+  --opening: 13% 10.5%;
+}
+
+/* Keep the mitres and the brass lining intact as the rails change length. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-image: var(--moulding) var(--slice) / var(--rim) stretch;
+  filter: brightness(.95) saturate(.9);
+}
+
+.mount {
+  position: absolute;
+  inset: var(--opening);
+  background: #f5f1e9;
+  box-shadow: 0 -1px 1px #28180799, 0 1px 1px #fff4dc, 0 0 0 1px #e2c18c;
+}
+.mount img { object-fit: contain; }
+.mount::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 1px 2px 4px #301d103d;
+}
+
+/* A reflection on the glazing, confined to the area inside the moulding. */
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: var(--rim);
+  background:
+    linear-gradient(116deg, transparent 16%, #fffcf223 17%, #fffdfa05 34%, transparent 35%) var(--glint, 65%) center / 150% 100%,
+    radial-gradient(ellipse at top left, #fff1d720, transparent 65%);
+  box-shadow: inset 2px 3px 7px #14070070, inset 0 0 2px #12060482;
+  opacity: var(--glass, .36);
+  transition: background-position .5s, opacity .4s;
+}

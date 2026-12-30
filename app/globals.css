@@ -1,8 +1,47 @@
-:root { --paper: #f1eee5; --ink: #151515; --muted: #77746d; --rule: #b8b4aa; --accent: #e03c31; --radius-sm: 6px; --radius-md: 12px; }
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--paper); color: var(--ink); font-family: var(--font-space-grotesk), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.srOnly { height: 1px; width: 1px; overflow: hidden; position: absolute; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+:root {
+  color-scheme: dark;
+  --ink: #2c211a;
+  --wood: url("/shelf-walnut.webp");
+  --heading: var(--font-serif), Georgia, serif;
+  --body: var(--font-sans), Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: #180e09; }
+body {
+  margin: 0;
+  color: #f7dfb6;
+  font-family: var(--body);
+  line-height: 1.55;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled { cursor: default; }
+a { color: inherit; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #ffdf94; outline-offset: 3px; }
+::selection { color: #26180f; background: #e2c194; }
+
+@media (scripting: none) {
+  .text-portfolio { max-width: 46rem; margin: auto; padding: 1.5rem; }
+  .text-portfolio nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .text-portfolio h1, .text-portfolio h2 { font-family: var(--heading); }
+  .text-portfolio article { border-top: 1px solid #a48662; padding-bottom: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

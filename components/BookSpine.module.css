@@ -1,0 +1,27 @@
+.spine {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15% 15% 12% 12% / 3% 3% 2.5% 2.5%;
+  /* Each binding occupies a slightly different width in the 1254px atlas. */
+  background: var(--cloth) url("/bindings.webp") calc(100% * var(--x) / (1254 - var(--w))) center
+    / calc(125400% / var(--w)) 102.2% no-repeat;
+  box-shadow: inset 0 1px 2px #ffefbe52, inset 0 -3px 5px #1e0a0273;
+}
+.spine[data-binding="moss"] { --x: 22; --w: 235; }
+.spine[data-binding="red"] { --x: 273; --w: 227; }
+.spine[data-binding="blue"] { --x: 515; --w: 226; }
+.spine[data-binding="ochre"] { --x: 756; --w: 227; }
+.spine[data-binding="plum"] { --x: 998; --w: 234; }
+
+.spine strong {
+  writing-mode: vertical-rl;
+  text-align: center;
+  text-wrap: balance;
+  max-height: 71%;
+  font: 600 var(--spine-font)/1.1 var(--heading);
+  letter-spacing: .015em;
+  color: #ffe3a1;
+  text-shadow: -1px -1px 1px #2a0d02, 0 1px 2px #260e02, 1px 0 3px #180800;
+}

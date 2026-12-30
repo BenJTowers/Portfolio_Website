@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ben Towers’ bookshelf
 
-## Getting Started
+A Next.js portfolio with interactive books and the Towers Video collection. The homepage is prerendered; navigation, search and sorting run in the browser. No database, live movie API or private environment variables are required.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 24 LTS and npm. From the repository root:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). For a production check, stop the dev server and run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm audit
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Publish from GitHub
 
-## Learn More
+1. Review `git status --short`. Include the components, data, public assets (including posters), scripts and lockfile, **not** the raw files under `inputs/`. Check `git ls-files -- inputs/` returns nothing. Commit the reviewed site and push to `main` on GitHub.
+2. [Import the repository into Vercel](https://vercel.com/new/import). Use the repository root, Next.js preset, Node.js 24.x, production branch `main` and default build and output settings. Do not run the ratings importer during deployment.
+3. Test the generated HTTPS URL on a phone and desktop. Open a job and a project, try the ExoVis link, open Towers Video and flip a tape, then check the contact links and copy-email button. Test `/#experience`, `/#projects`, `/#films` and `/#contact` directly.
+4. Optional: add a domain under Settings → Domains, follow the DNS instructions, then redeploy so share previews use the new address. The site uses Vercel’s production domain automatically. On another Next.js host, set `SITE_URL` to the full public HTTPS origin before building.
 
-To learn more about Next.js, take a look at the following resources:
+Use branches for Vercel previews; merging to the production branch updates the live site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Updating content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Edit `data/experience.ts`, `data/projects.ts` and `data/shelf.ts` for the portfolio. Check dates, employer descriptions and the degree illustration before publishing.
+- See [film import instructions](data/FILMS.md). Ratings, rating dates, film details and your contact address are public. Keep private exports, original photos and resumes in `inputs/`. Anything under `public/` can be downloaded directly.
+- `app/opengraph-image.jpg` is a 1200 × 630 screenshot of the top shelf. Refresh it if the design changes.

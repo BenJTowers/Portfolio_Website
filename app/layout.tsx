@@ -24,7 +24,6 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, type: "website", siteName: "Ben’s Bookshelf" },
   twitter: { card: "summary_large_image", title, description },
-  icons: { icon: "/coastal-print.webp" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
